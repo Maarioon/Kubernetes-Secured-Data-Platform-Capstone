@@ -1,10 +1,10 @@
-# k8s-secured-data-platform-capstone
+# Kubernetes-Secured-Data-Platform-Capstone
 
-The Kubernetes layer of a secured data platform: namespaces with Pod Security Admission, least-privilege RBAC, default-deny network policies, admission policies (Kyverno) that reject unsigned or root containers, and an OpenTelemetry-based logs/metrics path into Loki and Prometheus. The workload is the ingestion service from [`lakehouse-pipeline-platform`](https://github.com/Maarioon/lakehouse-pipeline-platform), run as a `CronJob` plus a small API `Deployment`.
+The Kubernetes layer of a secured data platform: namespaces with Pod Security Admission, least-privilege RBAC, default-deny network policies, admission policies (Kyverno) that reject unsigned or root containers, and an OpenTelemetry-based logs/metrics path into Loki and Prometheus. The workload is the ingestion service from [`Data-Ingestion-Lakehouse-Architecture`](https://github.com/Maarioon/Data-Ingestion-Lakehouse-Architecture), run as a `CronJob` plus a small API `Deployment`.
 
 ![Architecture](docs/architecture.svg)
 
-This repo is the **platform manifests and guard-rails**. The infrastructure beneath it (VPC, cluster) is Terraform in [`terraform-vpc-container-foundation`](https://github.com/Maarioon/terraform-vpc-container-foundation) and the CI gates are in [`devsecops-shift-left-pipeline`](https://github.com/Maarioon/devsecops-shift-left-pipeline); together they form the end-to-end flow:
+This repo is the **platform manifests and guard-rails**. The infrastructure beneath it (VPC, cluster) is Terraform in [`Foundations-Infrastructure-as-Code`](https://github.com/Maarioon/Foundations-Infrastructure-as-Code) and the CI gates are in [`DevSecOps-Shift-Left-Security`](https://github.com/Maarioon/DevSecOps-Shift-Left-Security); together they form the end-to-end flow:
 
 ```
 Terraform -> security gates (IaC + code + image) -> signed image -> Argo CD / kubectl -> this cluster config
