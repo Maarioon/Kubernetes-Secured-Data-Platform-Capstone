@@ -1,0 +1,29 @@
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: baseline-workload-rules
+spec:
+  validationFailureAction: Enforce
+  background: true
+  rules:
+    - name: no-latest-tag
+      match:
+        any:
+          - resources: { kinds: [Pod], namespaces: [data-platform] }
+      validate:
+        message: "Images must use a pinned tag or digest, not ':latest' or untagged."
+        pattern:
+          spec:
+            containers:
+              - image: "!*:latest & *:* | *@sha256:*"
+    - name: require-resource-limits
+      match:
+        any:
+          - resources: { kinds: [Pod], namespaces: [data-platform] }
+      validate:
+        message: "CPU and memory limits are required."
+        pattern:
+          spec:
+            containers:
+              - resources:
+                  limits: { memory: "?*", cpu: "?*" }

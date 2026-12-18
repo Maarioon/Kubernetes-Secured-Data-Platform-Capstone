@@ -1,0 +1,20 @@
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: verify-signed-images
+spec:
+  validationFailureAction: Enforce
+  webhookTimeoutSeconds: 30
+  rules:
+    - name: cosign-keyless
+      match:
+        any:
+          - resources: { kinds: [Pod], namespaces: [data-platform] }
+      verifyImages:
+        - imageReferences: ["ghcr.io/maarioon/*"]
+          attestors:
+            - entries:
+                - keyless:
+                    issuer: https://token.actions.githubusercontent.com
+                    subject: "https://github.com/Maarioon/*/.github/workflows/*@refs/heads/main"
+                    rekor: { url: https://rekor.sigstore.dev }

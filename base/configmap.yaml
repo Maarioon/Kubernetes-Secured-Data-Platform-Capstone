@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: platform-config
+data:
+  SOURCE_URL: "https://jsonplaceholder.typicode.com/posts"
+  OUTPUT_PREFIX: "lakehouse/raw/posts"
+  OTEL_EXPORTER_OTLP_ENDPOINT: "http://otel-collector.observability:4317"
