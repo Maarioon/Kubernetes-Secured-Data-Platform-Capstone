@@ -1,6 +1,6 @@
 # Kubernetes-Secured-Data-Platform-Capstone
 
-> **New here? Start with the [step-by-step guide](docs/STEP-BY-STEP.md).** It walks through prerequisites, setup, building each component, deploying, verifying, troubleshooting and adapting the project to your own.
+> **New here? Start with the [step-by-step guide](docs/STEP-BY-STEP.md)** and the **[hands-on walkthrough](docs/WALKTHROUGH.md).** The guide walks through prerequisites, setup, building each component, deploying, verifying, troubleshooting and adapting the project to your own.
 
 The Kubernetes layer of a secured data platform: namespaces with Pod Security Admission, least-privilege RBAC, default-deny network policies, admission policies (Kyverno) that reject unsigned or root containers, and an OpenTelemetry-based logs/metrics path into Loki and Prometheus. The workload is the ingestion service from [`Data-Ingestion-Lakehouse-Architecture`](https://github.com/Maarioon/Data-Ingestion-Lakehouse-Architecture), run as a `CronJob` plus a small API `Deployment`.
 
